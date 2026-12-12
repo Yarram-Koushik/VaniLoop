@@ -4,7 +4,7 @@ Built fresh for **HackOdisha 6.0** (Quick-Commerce & Delivery Resolution Ops).
 
 - **Live App (Zero Login Required):** https://vani-loop.vercel.app/
 - **Video Demo (YouTube):** https://youtu.be/UtVIlxHweoc
-- **ArgosX Independent Security Report (100/100 VibeScore):** https://getargosx.com/scan?url=https%3A%2F%2Fvani-loop.vercel.app&from=%2Ftest#keep
+- **ArgosX Independent Security Report (100/100 VibeScore):** https://drive.google.com/file/d/1H8L62i9Jl_4es0v57DEIIx03TBFqURZ8/view?usp=sharing
 
 > **Verified Results:** **100/100** ArgosX VibeScore (Security `100/100`, Accessibility `100/100`, Performance `100/100`) · **60% → 100%** policy accuracy lift on Adaption Self-Improving Stack · Real **Ed25519** signed Prune receipts & `403` prompt-injection Shield · Live **Gnani Prisma v3.0** STT & **Timbre v3.0** Indic TTS.
 
