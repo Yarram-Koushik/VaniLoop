@@ -3,6 +3,7 @@
 Built fresh for **HackOdisha 6.0** (Quick-Commerce & Delivery Resolution Ops).
 
 - **Live App (Zero Login Required):** https://vani-loop.vercel.app/
+- **Video Demo (YouTube):** https://youtu.be/UtVIlxHweoc
 - **ArgosX Independent Security Report (100/100 VibeScore):** https://getargosx.com/scan?url=https%3A%2F%2Fvani-loop.vercel.app&from=%2Ftest#keep
 - **Figma Design System & Screens:** https://www.figma.com/design/ubBSY4AdgraIbzukBjJwP0
 
