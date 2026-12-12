@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background-color: #f7f7f5;
+  color: #18181b;
+  font-variant-numeric: tabular-nums;
+}
