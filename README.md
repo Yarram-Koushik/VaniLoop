@@ -1,6 +1,12 @@
 # VaniLoop — Self-Improving, Security-Hardened Vernacular Voice Ops
 
-Built for **HackOdisha 6.0** (Quick-Commerce & Delivery Resolution Ops).
+Built fresh for **HackOdisha 6.0** (Quick-Commerce & Delivery Resolution Ops).
+
+- **Live App (Zero Login Required):** https://vani-loop.vercel.app/
+- **ArgosX Independent Security Report (100/100 VibeScore):** https://getargosx.com/scan?url=https%3A%2F%2Fvani-loop.vercel.app&from=%2Ftest#keep
+- **Figma Design System & Screens:** https://www.figma.com/design/ubBSY4AdgraIbzukBjJwP0
+
+> **Verified Results:** **100/100** ArgosX VibeScore (Security `100/100`, Accessibility `100/100`, Performance `100/100`) · **60% → 100%** policy accuracy lift on Adaption Self-Improving Stack · Real **Ed25519** signed Prune receipts & `403` prompt-injection Shield · Live **Gnani Prisma v3.0** STT & **Timbre v3.0** Indic TTS.
 
 VaniLoop solves the three biggest blockers stopping Indian enterprises from deploying Voice AI in production:
 1. **Multilingual & Code-Switched Speech:** Powered by **Gnani Prisma v3.0 (`indic-auto`)** STT & **Timbre v3.0** TTS, with automatic Indic spoken-numeral order normalization (e.g., Devanagari *"क्यू सी चार शून्य दो एक"* → `QC-4021`).
