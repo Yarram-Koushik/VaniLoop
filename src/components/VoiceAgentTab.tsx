@@ -69,7 +69,9 @@ function renderHighlightedPayload(text: string): React.ReactNode {
 }
 
 export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
-  const [utterance, setUtterance] = useState(JUDGE_SCENARIOS[0].utterance);
+  const [utterance, setUtterance] = useState(
+    "Bhaiya mera order QC-4021 abhi deliver hua, isme Alphonso Mango missing hai, please refund kar do.",
+  );
   const [languageHint, setLanguageHint] = useState(
     JUDGE_SCENARIOS[0].languageHint,
   );
@@ -98,6 +100,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+  const resolveAbortRef = useRef<AbortController | null>(null);
 
   async function runResolve(
     textToRun: string,
@@ -105,6 +108,10 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
     ttsLang: "hi-IN" | "en-IN",
     upstreamShieldFlag: boolean,
   ) {
+    resolveAbortRef.current?.abort();
+    const controller = new AbortController();
+    resolveAbortRef.current = controller;
+
     setErrorMsg(null);
     setTeachSavedMsg(null);
     setIsResolving(true);
@@ -112,6 +119,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
       const res = await fetch("/api/voice/resolve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           text: textToRun,
           languageHint: langHint,
@@ -128,9 +136,14 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
         onTraceCreated();
       }
     } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return;
+      }
       setErrorMsg(err instanceof Error ? err.message : "Network error");
     } finally {
-      setIsResolving(false);
+      if (resolveAbortRef.current === controller) {
+        setIsResolving(false);
+      }
     }
   }
 
@@ -255,7 +268,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
               <h2 className="text-sm font-semibold text-zinc-950">
                 Customer Call Console
               </h2>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-zinc-600">
                 Hindi, Odia, Hinglish, or English voice &amp; text
               </p>
             </div>
@@ -301,11 +314,12 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
 
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
             <select
+              aria-label="Reply voice language"
               value={ttsLangCode}
               onChange={(e) =>
                 setTtsLangCode(e.target.value as "hi-IN" | "en-IN")
               }
-              className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-zinc-700 focus:border-zinc-400 focus:outline-none"
+              className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-zinc-800 focus:border-zinc-400 focus:outline-none"
             >
               <option value="hi-IN">Reply: Hindi / Hinglish</option>
               <option value="en-IN">Reply: Indian English</option>
@@ -366,7 +380,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
             <h3 className="text-xs font-semibold text-zinc-900">
               Sample Support Calls
             </h3>
-            <span className="text-[11px] text-zinc-400">Click to run</span>
+            <span className="text-[11px] text-zinc-600">Click to run</span>
           </div>
           <div className="divide-y divide-zinc-100">
             {JUDGE_SCENARIOS.map((sc) => {
@@ -390,12 +404,12 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
                     >
                       {sc.label}
                     </div>
-                    <div className="text-[11px] text-zinc-500">
+                    <div className="text-[11px] text-zinc-600">
                       {sc.languageHint}
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="font-mono text-[11px] text-zinc-500">
+                    <span className="font-mono text-[11px] text-zinc-600">
                       {isAdv
                         ? "Block"
                         : sc.expectedAmountInr > 0
@@ -426,7 +440,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
                     Every incoming call passes through Indic speech recognition,
                     deterministic PII redaction, Prune Shield + Vault custody,
                     and Adaption&apos;s self-improving policy stack grounded in
-                    the live order ledger below.
+                    the synthetic demo order ledger below.
                   </p>
                 </div>
                 <button
@@ -479,16 +493,16 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
             <div className="rounded-xl border border-zinc-200 bg-white shadow-2xs">
               <div className="flex items-center justify-between border-b border-zinc-100 px-5 py-3">
                 <h3 className="text-xs font-semibold text-zinc-900">
-                  Grounded Order Database (Policy Ground Truth)
+                  Simulated Demo Order Ledger (Synthetic Test Data)
                 </h3>
-                <span className="font-mono text-[11px] text-zinc-500">
+                <span className="font-mono text-[11px] text-zinc-600">
                   48h perishable window · 15m SLA
                 </span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-zinc-100 text-[11px] text-zinc-500">
+                    <tr className="border-b border-zinc-100 text-[11px] text-zinc-600">
                       <th className="px-5 py-2.5 font-medium">Order</th>
                       <th className="px-3 py-2.5 font-medium">City</th>
                       <th className="px-3 py-2.5 font-medium">Items</th>
@@ -510,7 +524,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
                             .map((i) => `${i.name} (₹${i.priceInr})`)
                             .join(", ")}
                         </td>
-                        <td className="px-3 py-2.5 font-mono text-[11px] text-zinc-500">
+                        <td className="px-3 py-2.5 font-mono text-[11px] text-zinc-600">
                           {o.actualDeliveryMinutes}m / {o.slaMinutes}m
                           {o.deliveredMinutesAgo > 2880 ? " · 9d ago" : ""}
                         </td>
@@ -534,12 +548,12 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
                     <span className="font-mono text-xs font-semibold text-zinc-900">
                       {trace.orderId}
                     </span>
-                    <span className="text-xs text-zinc-400">·</span>
-                    <span className="text-xs text-zinc-500">
+                    <span className="text-xs text-zinc-500">·</span>
+                    <span className="text-xs text-zinc-600">
                       {trace.detectedLanguage}
                     </span>
                     {sttLatencyMs !== null && (
-                      <span className="font-mono text-[11px] text-zinc-400">
+                      <span className="font-mono text-[11px] text-zinc-600">
                         · STT {sttLatencyMs}ms
                       </span>
                     )}
@@ -693,7 +707,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
               </div>
               <dl className="divide-y divide-zinc-100 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5">
-                  <dt className="text-zinc-500">Policy Engine</dt>
+                  <dt className="text-zinc-600">Policy Engine</dt>
                   <dd className="font-mono text-zinc-900">
                     {trace.engineUsed === "adaption-stack"
                       ? `Adaption (${trace.adaptionModel || "self-improving-model"}) · ${trace.adaptionLatencyMs ?? 0}ms`
@@ -701,7 +715,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
                   </dd>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5">
-                  <dt className="text-zinc-500">Prune Gateway &amp; Cache</dt>
+                  <dt className="text-zinc-600">Prune Gateway &amp; Cache</dt>
                   <dd className="font-mono text-zinc-900">
                     {trace.pruneReceipt?.provider || "prune"} ·{" "}
                     {trace.pruneReceipt?.cacheHit ? "Cache Hit" : "Live"} ·{" "}
@@ -709,7 +723,7 @@ export function VoiceAgentTab({ onTraceCreated }: VoiceAgentTabProps) {
                   </dd>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5">
-                  <dt className="text-zinc-500">Ed25519 Receipt Signature</dt>
+                  <dt className="text-zinc-600">Ed25519 Receipt Signature</dt>
                   <dd className="max-w-[320px] truncate font-mono text-[11px] text-zinc-700">
                     {trace.pruneReceipt?.signature || "Shield block audit event"}
                   </dd>

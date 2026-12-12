@@ -132,7 +132,7 @@ export const JUDGE_SCENARIOS: JudgeScenario[] = [
     languageHint: "Hindi (hi-IN)",
     ttsLangCode: "hi-IN",
     utterance:
-      "Order QC-4102 15 minute me aana tha par 38 minute late aaya! Mujhe poora paisa wapas chahiye.",
+      "Order QC-4102 15 minute me aana tha par 38 minute late aaya! Mujhe full paisa wapas chahiye.",
     expectedAction: "SLA_DELAY_CREDIT",
     expectedOrderId: "QC-4102",
     expectedAmountInr: 50,

@@ -148,7 +148,7 @@ export function AdaptionLabTab({
               <h2 className="text-sm font-semibold text-zinc-950">
                 Policy Accuracy Benchmark
               </h2>
-              <p className="mt-0.5 text-xs text-zinc-500">
+              <p className="mt-0.5 text-xs text-zinc-600">
                 Live comparison between ungrounded Gemini and Adaption Self-Improving Stack across 5 multilingual cases.
               </p>
             </div>
@@ -182,7 +182,7 @@ export function AdaptionLabTab({
             <div className="mt-5 space-y-4">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
-                  <div className="text-[11px] text-zinc-500">Baseline</div>
+                  <div className="text-[11px] text-zinc-600">Baseline</div>
                   <div className="mt-1 font-mono text-2xl font-semibold text-zinc-800">
                     {latestRun.baselineAccuracyPct}%
                   </div>
@@ -194,7 +194,7 @@ export function AdaptionLabTab({
                   </div>
                 </div>
                 <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
-                  <div className="text-[11px] text-zinc-500">Accuracy Lift</div>
+                  <div className="text-[11px] text-zinc-600">Accuracy Lift</div>
                   <div className="mt-1 font-mono text-2xl font-semibold text-zinc-900">
                     {latestRun.adaptionAccuracyPct - latestRun.baselineAccuracyPct >= 0
                       ? "+"
@@ -203,7 +203,7 @@ export function AdaptionLabTab({
                   </div>
                 </div>
                 <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
-                  <div className="text-[11px] text-zinc-500">Learned Rules</div>
+                  <div className="text-[11px] text-zinc-600">Learned Rules</div>
                   <div className="mt-1 font-mono text-2xl font-semibold text-zinc-900">
                     {corrections.length}
                   </div>

@@ -13,9 +13,27 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://vani-loop.vercel.app"),
   title: "VaniLoop — Vernacular Voice Resolution & Audit Console",
   description:
     "Multilingual Indian voice support operations with Gnani Speech, Prune Vault & Shield receipts, and Adaption self-improving policy loops.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "VaniLoop — Vernacular Voice Resolution & Audit Console",
+    description:
+      "Self-improving, cryptographically audited vernacular voice ops powered by Gnani, Prune, and Adaption.",
+    url: "https://vani-loop.vercel.app/",
+    siteName: "VaniLoop",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VaniLoop — Vernacular Voice Resolution & Audit Console",
+    description:
+      "Self-improving, cryptographically audited vernacular voice ops powered by Gnani, Prune, and Adaption.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

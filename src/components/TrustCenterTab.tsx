@@ -126,7 +126,7 @@ export function TrustCenterTab({
             key={item.label}
             className="rounded-xl border border-zinc-200 bg-white p-4 shadow-2xs"
           >
-            <div className="text-[11px] text-zinc-500">{item.label}</div>
+            <div className="text-[11px] text-zinc-600">{item.label}</div>
             <div className="mt-1 font-mono text-xl font-semibold text-zinc-950">
               {item.value}
             </div>
@@ -141,7 +141,7 @@ export function TrustCenterTab({
             <h2 className="text-sm font-semibold text-zinc-950">
               Live Guardrail &amp; Gateway Verification
             </h2>
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="mt-0.5 text-xs text-zinc-600">
               Test Prune Shield prompt-injection blocking and repeat cache hits against the live gateway.
             </p>
           </div>
@@ -263,7 +263,7 @@ export function TrustCenterTab({
                     {item.status}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-zinc-500">{item.detail}</p>
+                <p className="mt-1 text-[11px] text-zinc-600">{item.detail}</p>
               </div>
             ))}
           </div>

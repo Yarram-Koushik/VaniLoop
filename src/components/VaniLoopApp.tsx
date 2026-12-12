@@ -120,10 +120,10 @@ export function VaniLoopApp() {
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 text-white">
                 <AudioLines className="h-4 w-4" />
               </div>
-              <span className="text-sm font-semibold tracking-tight text-zinc-950">
+              <h1 className="text-sm font-semibold tracking-tight text-zinc-950">
                 VaniLoop
-              </span>
-              <span className="hidden text-xs text-zinc-400 sm:inline">
+              </h1>
+              <span className="hidden text-xs text-zinc-600 sm:inline">
                 / Quick-Commerce Voice Ops
               </span>
             </div>
@@ -169,10 +169,10 @@ export function VaniLoopApp() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-1.5 text-xs text-zinc-500 md:flex">
+            <div className="hidden items-center gap-1.5 text-xs text-zinc-600 md:flex">
               <span
                 className={`h-2 w-2 rounded-full ${
-                  allLive ? "bg-emerald-500" : "bg-zinc-300"
+                  allLive ? "bg-emerald-600" : "bg-zinc-400"
                 }`}
               />
               <span>
